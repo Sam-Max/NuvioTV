@@ -18,7 +18,8 @@ import androidx.media3.exoplayer.audio.ForwardingAudioSink
 internal class PlaybackSpeedAwareAudioSink(
     sink: AudioSink,
     initialForcePcm: Boolean = false,
-    forcePcmForBluetooth: Boolean = false
+    forcePcmForBluetooth: Boolean = false,
+    forcePcmForGain: Boolean = false
 ) : ForwardingAudioSink(sink) {
 
     // Set when the sink is built with forcePcm (error recovery). Don't clear on speed reset.
@@ -32,6 +33,20 @@ internal class PlaybackSpeedAwareAudioSink(
 
     @Volatile
     private var bluetoothForcePcm: Boolean = forcePcmForBluetooth
+
+    // Audio gain (GainAudioProcessor) only touches decoded PCM. Bitstream passthrough/offload
+    // (AC3/E-AC3/DTS) bypasses it, so a non-neutral gain must force decode-to-PCM.
+    @Volatile
+    private var gainForcesPcm: Boolean = forcePcmForGain
+
+    /**
+     * Update the audio-gain policy without rebuilding the player.
+     * Call [notifyAudioProcessingRequirementChanged] after a change so Media3 reselects
+     * decode-to-PCM vs passthrough on the live renderer.
+     */
+    fun setGainForcesPcm(enabled: Boolean) {
+        gainForcesPcm = enabled
+    }
 
     @Volatile
     private var currentInputFormat: Format? = null
@@ -119,7 +134,8 @@ internal class PlaybackSpeedAwareAudioSink(
             return false
         }
         // Bluetooth: always decode to PCM (Media3 DEFAULT_AUDIO_CAPABILITIES policy).
-        if (bluetoothForcePcm || forcePcmForCurrentSession) {
+        // Non-neutral audio gain: decode to PCM so GainAudioProcessor can apply it.
+        if (bluetoothForcePcm || forcePcmForCurrentSession || gainForcesPcm) {
             return true
         }
         // Non-1x speed cannot be applied to bitstream passthrough tracks.

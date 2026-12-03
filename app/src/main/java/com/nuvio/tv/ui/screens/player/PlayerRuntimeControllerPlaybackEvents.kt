@@ -235,6 +235,7 @@ internal fun PlayerRuntimeController.applyAudioAmplification(db: Int) {
     val wasActive = gainAudioProcessor.isGainEnabled()
     gainAudioProcessor.setGainDb(if (isAudioAmplificationAvailable) clampedDb else AUDIO_AMPLIFICATION_NEUTRAL_DB)
     val isActiveNow = gainAudioProcessor.isGainEnabled()
+    playbackSpeedAwareAudioSink?.setGainForcesPcm(isActiveNow)
 
     if (wasActive != isActiveNow && !isUsingMpvEngine()) {
         playbackSpeedAwareAudioSink?.notifyAudioProcessingRequirementChanged()
@@ -289,6 +290,7 @@ internal fun PlayerRuntimeController.updateAudioControlAvailability(
     gainAudioProcessor.setGainDb(
         if (isAudioAmplificationAvailable) clampedDb else AUDIO_AMPLIFICATION_NEUTRAL_DB
     )
+    playbackSpeedAwareAudioSink?.setGainForcesPcm(gainAudioProcessor.isGainEnabled())
     _uiState.update { state ->
         state.copy(
             isAudioAmplificationAvailable = isAudioAmplificationAvailable,
