@@ -323,7 +323,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     if (settings.persistAudioAmplification) {
                         settings.audioAmplificationDb
                     } else {
-                        AUDIO_AMPLIFICATION_MIN_DB
+                        AUDIO_AMPLIFICATION_NEUTRAL_DB
                     }
                 }
                 settings.persistAudioAmplification -> settings.audioAmplificationDb

@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 internal class GainAudioProcessor : BaseAudioProcessor() {
 
     @Volatile
-    private var gainDb: Int = AUDIO_AMPLIFICATION_MIN_DB
+    private var gainDb: Int = AUDIO_AMPLIFICATION_NEUTRAL_DB
 
     @Volatile
     private var gainScale: Float = 1f
@@ -23,7 +23,7 @@ internal class GainAudioProcessor : BaseAudioProcessor() {
     }
 
     fun isGainEnabled(): Boolean {
-        return gainDb != AUDIO_AMPLIFICATION_MIN_DB
+        return gainDb != AUDIO_AMPLIFICATION_NEUTRAL_DB
     }
 
     override fun isActive(): Boolean {

@@ -366,7 +366,7 @@ class PlaybackIssueReportRepository @Inject constructor(
             tunnelingEffective = tunnelingEffective,
             forceOpticalPassthrough = forceOpticalPassthrough,
             skipSilence = skipSilence,
-            audioAmplificationDb = audioAmplificationDb.coerceIn(0, 10),
+            audioAmplificationDb = audioAmplificationDb.coerceIn(-20, 10),
             centerMixLevelDb = centerMixLevelDb.coerceIn(-10, 30),
             persistAudioAmplification = persistAudioAmplification,
             rememberAudioDelayPerDevice = rememberAudioDelayPerDevice,

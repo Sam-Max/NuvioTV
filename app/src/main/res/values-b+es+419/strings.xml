@@ -2062,13 +2062,13 @@
     <string name="audio_dialog_tab_mix">Mezcla</string>
     <string name="audio_delay_label">Retraso de audio</string>
     <string name="audio_delay_range">Rango: %1$.2fs a %2$.2fs</string>
-    <string name="audio_mix_label">Amplificación (PCM)</string>
+    <string name="audio_mix_label">Nivel de audio (PCM)</string>
     <string name="audio_mix_value_db">%1$d dB</string>
     <string name="audio_mix_persist_on">Persistir entre sesiones: ACTIVADO</string>
     <string name="audio_mix_persist_off">Persistir entre sesiones: DESACTIVADO</string>
-    <string name="audio_mix_range">Rango: %1$d dB a %2$d dB</string>
-    <string name="audio_mix_range_saved">Rango: %1$d dB a %2$d dB (guardado)</string>
-    <string name="audio_mix_unavailable">La amplificación no está disponible en este dispositivo</string>
+    <string name="audio_mix_range">Rango: %1$d dB a %2$d dB (0 dB = nivel original)</string>
+    <string name="audio_mix_range_saved">Rango: %1$d dB a %2$d dB (0 dB = nivel original, guardado)</string>
+    <string name="audio_mix_unavailable">El ajuste de audio no está disponible en este dispositivo</string>
     <string name="audio_center_mix_label">Mezcla descendente: Nivel de mezcla central</string>
     <string name="audio_center_mix_value_db">%1$d dB</string>
     <string name="audio_center_mix_help">Nivel de mezcla central en dB relativo a los metadatos o al valor predeterminado (-3 dB)</string>
